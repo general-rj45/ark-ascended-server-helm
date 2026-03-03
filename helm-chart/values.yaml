@@ -1,0 +1,54 @@
+replicaCount: 1
+
+image:
+  repository: acekorneya/asa_server
+  tag: 2_1_latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: LoadBalancer
+  port: 7777
+  rconPort: 27020
+
+resources:
+  requests:
+    cpu: "2"
+    memory: "2Gi"
+  limits:
+    cpu: "4"
+    memory: "16Gi"
+
+env:
+  PUID: "1001"
+  PGID: "1001"
+  BATTLEEYE: "FALSE"
+  RCON_ENABLED: "TRUE"
+  DISPLAY_POK_MONITOR_MESSAGE: "FALSE"
+  UPDATE_SERVER: "TRUE"
+  CHECK_FOR_UPDATE_INTERVAL: "24"
+  UPDATE_WINDOW_MINIMUM_TIME: "12:00 AM"
+  UPDATE_WINDOW_MAXIMUM_TIME: "11:59 PM"
+  RESTART_NOTICE_MINUTES: "30"
+  ENABLE_MOTD: "FALSE"
+  MOTD: ""
+  MOTD_DURATION: "30"
+  MAP_NAME: "Extinction_WP"
+  SESSION_NAME: "xXx"
+  SERVER_ADMIN_PASSWORD: "Neptune123"
+  SERVER_PASSWORD: "Raketa123"
+  ASA_PORT: "7777"
+  RCON_PORT: "27020"
+  MAX_PLAYERS: "20"
+  CLUSTER_ID: "cluster"
+  MOD_IDS: ""
+  CUSTOM_SERVER_ARGS: ""
+
+persistence:
+  asaMountPath: "/tmp/test"
+  serverMountPath: "/home/pok/arkserver"
+  clusterMountPath: "/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ShooterGame"
+
+  claims:
+    asaData: "asa-data"
+    asaServer: "asa-server"
+    asaCluster: "asa-cluster"

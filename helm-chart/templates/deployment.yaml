@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-asa
+  labels:
+    app.kubernetes.io/name: asa
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: asa
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: asa
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      securityContext:
+        runAsUser: 7777
+        runAsGroup: 7777
+        fsGroup: 7777
+        fsGroupChangePolicy: "OnRootMismatch"
+      containers:
+        - name: asa
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          env:
+            {{- range $k, $v := .Values.env }}
+            - name: {{ $k }}
+              value: {{ $v | quote }}
+            {{- end }}
+          ports:
+            - name: game-udp
+              containerPort: 7777
+              protocol: UDP
+            - name: game-tcp
+              containerPort: 7777
+              protocol: TCP
+            - name: rcon
+              containerPort: 27020
+              protocol: TCP
+
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+
+          volumeMounts:
+            - name: asa-data
+              mountPath: {{ .Values.persistence.asaMountPath }}
+            - name: asa-server
+              mountPath: {{ .Values.persistence.serverMountPath }}
+            - name: asa-cluster
+              mountPath: {{ .Values.persistence.clusterMountPath }}
+
+      volumes:
+        - name: asa-data
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistence.claims.asaData }}
+        - name: asa-server
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistence.claims.asaServer }}
+        - name: asa-cluster
+          persistentVolumeClaim:
+            claimName: {{ .Values.persistence.claims.asaCluster }}
