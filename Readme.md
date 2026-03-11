@@ -14,3 +14,5 @@ kubectl apply -n asa -f pv-pvc.yaml
 ```
 helm upgrade --install asa helm-chart -n asa
 ```
+
+Образ взятый за основу - https://hub.docker.com/r/acekorneya/asa_server

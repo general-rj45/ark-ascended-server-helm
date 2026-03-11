@@ -2,7 +2,7 @@ replicaCount: 1
 
 image:
   repository: acekorneya/asa_server
-  tag: 2_1_latest
+  tag: latest
   pullPolicy: IfNotPresent
 
 service:
@@ -19,6 +19,7 @@ resources:
     memory: "16Gi"
 
 env:
+  TZ: "Europe/Moscow"
   PUID: "1001"
   PGID: "1001"
   BATTLEEYE: "FALSE"
@@ -44,8 +45,8 @@ env:
   CUSTOM_SERVER_ARGS: ""
 
 persistence:
-  asaMountPath: "/tmp/test"
-  serverMountPath: "/home/pok/arkserver"
+  asaMountPath: "/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server/ShooterGame"
+  serverMountPath: "/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ARK Survival Ascended Dedicated Server"
   clusterMountPath: "/usr/games/.wine/drive_c/POK/Steam/steamapps/common/ShooterGame"
 
   claims:
